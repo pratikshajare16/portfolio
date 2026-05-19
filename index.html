@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pratiksha Jare — Frontend Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --bg2: #0f1526;
+      --card: #141929;
+      --border: #1e2a42;
+      --accent: #4f8ef7;
+      --accent2: #7c5cfc;
+      --accent3: #38d9a9;
+      --text: #e8edf8;
+      --muted: #7a88a8;
+      --heading: #Syne, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(16px);
+      background: rgba(10,14,26,0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
+      top: -100px; right: -200px;
+      pointer-events: none;
+    }
+
+    .hero-glow2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,92,252,0.1) 0%, transparent 70%);
+      bottom: 0; left: -100px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(79,142,247,0.1);
+      border: 1px solid rgba(79,142,247,0.25);
+      border-radius: 100px;
+      padding: 0.35rem 1rem;
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent3);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.2rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      line-height: 1.7;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      padding: 0.8rem 1.8rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      padding: 0.8rem 1.8rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-ghost:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 0.1rem;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 6rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+      line-height: 1.2;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg2); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .about-text p strong { color: var(--text); font-weight: 500; }
+
+    .about-contact {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .contact-item a { color: var(--accent); text-decoration: none; }
+    .contact-item a:hover { text-decoration: underline; }
+
+    .contact-icon {
+      width: 32px; height: 32px;
+      background: rgba(79,142,247,0.1);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .about-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .skill-pill-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .skill-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.82rem;
+      color: var(--text);
+      font-weight: 500;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .skill-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    .skill-pill.accent { border-color: rgba(79,142,247,0.4); color: var(--accent); background: rgba(79,142,247,0.07); }
+    .skill-pill.purple { border-color: rgba(124,92,252,0.4); color: var(--accent2); background: rgba(124,92,252,0.07); }
+    .skill-pill.green { border-color: rgba(56,217,169,0.4); color: var(--accent3); background: rgba(56,217,169,0.07); }
+
+    /* ── EXPERIENCE ── */
+    .timeline { position: relative; padding-left: 2rem; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+      padding-left: 1.5rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.35rem; top: 6px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 3px rgba(79,142,247,0.2);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-role {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .timeline-date {
+      font-size: 0.82rem;
+      color: var(--accent);
+      background: rgba(79,142,247,0.1);
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .timeline-company {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+
+    .timeline-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .timeline-bullets li {
+      font-size: 0.92rem;
+      color: var(--muted);
+      padding-left: 1.2rem;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .timeline-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.75rem;
+      top: 0.15rem;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg2); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem;
+      transition: border-color 0.25s, transform 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(79,142,247,0.4);
+      transform: translateY(-4px);
+    }
+
+    .project-card:hover::before { opacity: 1; }
+
+    .project-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .project-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .project-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+    }
+
+    .skill-card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.8rem;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .skill-tag {
+      font-size: 0.8rem;
+      color: var(--text);
+      background: rgba(255,255,255,0.05);
+      border-radius: 5px;
+      padding: 0.25rem 0.6rem;
+      font-weight: 400;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    footer p { color: var(--muted); font-size: 0.88rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+      nav { padding: 1rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">PJ</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="https://github.com/pratikshajare16" target="_blank">GitHub</a></li>
+      <li><a href="mailto:jarepratiksha9@gmail.com">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">Available for new opportunities</div>
+      <h1>Pratiksha<br/><span>Jare</span></h1>
+      <p class="hero-sub">
+        Frontend Developer with <strong style="color:var(--text)">4+ years</strong> building enterprise-grade React.js & React Native applications — from banking platforms to CRM mobile apps.
+      </p>
+      <div class="hero-ctas">
+        <a href="mailto:jarepratiksha9@gmail.com" class="btn-primary">Get in Touch</a>
+        <a href="https://www.linkedin.com/in/pratikshaa-jare" target="_blank" class="btn-ghost">LinkedIn ↗</a>
+        <a href="https://github.com/pratikshajare16" target="_blank" class="btn-ghost">GitHub ↗</a>
+        <a href="#projects" class="btn-ghost">View Projects</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div>
+          <div class="stat-num">50+</div>
+          <div class="stat-label">APIs Integrated</div>
+        </div>
+        <div>
+          <div class="stat-num">3</div>
+          <div class="stat-label">Enterprise Products</div>
+        </div>
+        <div>
+          <div class="stat-num">10+</div>
+          <div class="stat-label">React Modules Built</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <p class="section-label fade-in">Who I am</p>
+      <h2 class="fade-in">Building interfaces that<br/>actually <span style="color:var(--accent)">work</span> at scale</h2>
+      <div class="about-grid">
+        <div class="about-text fade-in">
+          <p>I'm a <strong>Frontend Developer</strong> based in Nashik/Pune, specialising in React.js and React Native. Over 4 years at ESDS Software Solution, I've shipped production features used by thousands across banking, ERP, and CRM platforms.</p>
+          <p>I care about <strong>clean architecture</strong>, reusable components, and making complex data feel simple for end users. From JWT auth flows to offline-first mobile apps — I own the full frontend stack.</p>
+          <p>I hold a <strong>Master's in Computer Science</strong> from Savitribai Phule Pune University and bring a strong foundation alongside real-world enterprise delivery experience.</p>
+          <div class="about-contact">
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              Nashik / Pune, Maharashtra
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">✉️</div>
+              <a href="mailto:jarepratiksha9@gmail.com">jarepratiksha9@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">📞</div>
+              +91 90285 81204
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">🔗</div>
+              <a href="https://www.linkedin.com/in/pratikshaa-jare" target="_blank">linkedin.com/in/pratikshaa-jare</a>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">💻</div>
+              <a href="https://github.com/pratikshajare16" target="_blank">github.com/pratikshajare16</a>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual fade-in">
+          <p style="font-size:0.82rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;font-weight:600;margin-bottom:0.8rem;">Core Stack</p>
+          <div class="skill-pill-group">
+            <span class="skill-pill accent">React.js</span>
+            <span class="skill-pill accent">React Native</span>
+            <span class="skill-pill accent">TypeScript</span>
+            <span class="skill-pill accent">JavaScript ES6+</span>
+            <span class="skill-pill purple">Redux Toolkit</span>
+            <span class="skill-pill purple">Redux Persist</span>
+            <span class="skill-pill purple">React Hook Form</span>
+            <span class="skill-pill green">REST APIs</span>
+            <span class="skill-pill green">JWT Auth</span>
+            <span class="skill-pill green">OAuth 2.0</span>
+            <span class="skill-pill">Material UI</span>
+            <span class="skill-pill">Vite</span>
+            <span class="skill-pill">Git / GitHub</span>
+            <span class="skill-pill">Azure CI/CD</span>
+            <span class="skill-pill">Postman</span>
+            <span class="skill-pill">Jest</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <p class="section-label fade-in">Career</p>
+      <h2 class="fade-in">Professional Experience</h2>
+      <div class="timeline">
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-dot"></div>
+          <div class="timeline-header">
+            <div class="timeline-role">Associate Frontend Developer</div>
+            <span class="timeline-date">May 2022 – Dec 2025</span>
+          </div>
+          <div class="timeline-company">ESDS Software Solution Limited · Nashik</div>
+          <ul class="timeline-bullets">
+            <li>Architected and delivered 10+ responsive React.js modules across banking, ERP, and CRM platforms serving thousands of active users.</li>
+            <li>Established reusable component libraries, improving UI consistency and development velocity across multiple products.</li>
+            <li>Owned end-to-end integration of 20+ RESTful API endpoints with JWT authentication and RBAC access control.</li>
+            <li>Spearheaded CRM web functionality extension into React Native mobile, integrating Microsoft Graph APIs and OAuth 2.0 flows.</li>
+            <li>Championed CI/CD best practices on Microsoft Azure, coordinating with DevOps for reliable automated deployments.</li>
+            <li>Led diagnosis and resolution of 40+ production issues, improving application stability and user experience.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-dot" style="background:var(--accent2)"></div>
+          <div class="timeline-header">
+            <div class="timeline-role">Android Developer (Trainee)</div>
+            <span class="timeline-date" style="color:var(--accent2);background:rgba(124,92,252,0.1)">Nov 2021 – May 2022</span>
+          </div>
+          <div class="timeline-company">SOFSYST Software & System Pvt. Ltd. · Nashik</div>
+          <ul class="timeline-bullets">
+            <li>Built Android application screens and business logic using Java, SQLite, and Android Studio.</li>
+            <li>Participated in Agile sprint planning, code reviews, QA cycles, and bug resolution.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-dot" style="background:var(--accent3)"></div>
+          <div class="timeline-header">
+            <div class="timeline-role">Android Developer Intern</div>
+            <span class="timeline-date" style="color:var(--accent3);background:rgba(56,217,169,0.1)">Early Career</span>
+          </div>
+          <div class="timeline-company">Cyborg Systems / Nebula Studios</div>
+          <ul class="timeline-bullets">
+            <li>Gained foundational mobile development experience building Android applications.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <p class="section-label fade-in">What I've built</p>
+      <h2 class="fade-in">Key Projects</h2>
+      <div class="projects-grid">
+
+        <div class="project-card fade-in">
+          <div class="project-icon" style="background:rgba(79,142,247,0.12)">🏦</div>
+          <h3>IIBF — Banking & Finance Platform</h3>
+          <p>Secure exam registration, result processing, and institutional workflow management for the Indian Institute of Banking & Finance, used by thousands of banking professionals.</p>
+          <div class="project-tags">
+            <span class="project-tag">React.js</span>
+            <span class="project-tag">Redux</span>
+            <span class="project-tag">JWT Auth</span>
+            <span class="project-tag">RBAC</span>
+            <span class="project-tag">React Hook Form</span>
+            <span class="project-tag">REST APIs</span>
+          </div>
+        </div>
+
+        <div class="project-card fade-in">
+          <div class="project-icon" style="background:rgba(124,92,252,0.12)">⚙️</div>
+          <h3>Swayyata — Internal ERP System</h3>
+          <p>Frontend modernisation of a legacy ERP system — re-architected into modular React.js with real-time dashboards, RBAC, and CI/CD deployment on Azure.</p>
+          <div class="project-tags">
+            <span class="project-tag">React.js</span>
+            <span class="project-tag">Redux</span>
+            <span class="project-tag">Node.js</span>
+            <span class="project-tag">Azure</span>
+            <span class="project-tag">GitHub Actions</span>
+          </div>
+        </div>
+
+        <div class="project-card fade-in">
+          <div class="project-icon" style="background:rgba(56,217,169,0.12)">📱</div>
+          <h3>CRM Mobile Application</h3>
+          <p>Enterprise CRM mobile app with 50+ API integrations, Microsoft Graph API for calendar sync, Google Maps location features, offline caching, and OAuth 2.0 auth.</p>
+          <div class="project-tags">
+            <span class="project-tag">React Native</span>
+            <span class="project-tag">Microsoft Graph API</span>
+            <span class="project-tag">Google Maps API</span>
+            <span class="project-tag">Redux Persist</span>
+            <span class="project-tag">OAuth 2.0</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAL PROJECTS / GITHUB -->
+  <section id="github-projects">
+    <div class="container">
+      <p class="section-label fade-in">Open Source & Personal</p>
+      <h2 class="fade-in">GitHub Projects</h2>
+      <div style="display:flex;align-items:center;gap:1rem;margin-bottom:2rem;" class="fade-in">
+        <a href="https://github.com/pratikshajare16" target="_blank" style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.25);border-radius:8px;padding:0.5rem 1.2rem;color:var(--accent);text-decoration:none;font-size:0.9rem;font-weight:500;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          github.com/pratikshajare16
+        </a>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card fade-in">
+          <div class="project-icon" style="background:rgba(255,165,0,0.1)">🛒</div>
+          <h3>E-Commerce React App</h3>
+          <p>A full-featured e-commerce application built with React.js, demonstrating product listing, routing with React Router, and interactive UI components including a stopwatch utility.</p>
+          <div class="project-tags">
+            <span class="project-tag">React.js</span>
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">React Router</span>
+            <span class="project-tag">CSS</span>
+          </div>
+          <a href="https://github.com/pratikshajare16/E-commercePracticeApp" target="_blank" style="font-size:0.82rem;color:var(--accent);text-decoration:none;font-weight:500;">View on GitHub →</a>
+        </div>
+        <div class="project-card fade-in">
+          <div class="project-icon" style="background:rgba(56,217,169,0.1)">🤖</div>
+          <h3>Google Gemini UI Clone</h3>
+          <p>A React.js UI clone of Google Gemini, demonstrating ability to replicate complex AI chat interfaces with clean component architecture, custom CSS styling, and responsive design.</p>
+          <div class="project-tags">
+            <span class="project-tag">React.js</span>
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">UI Clone</span>
+          </div>
+          <a href="https://github.com/pratikshajare16/CloneGoogleGemini" target="_blank" style="font-size:0.82rem;color:var(--accent);text-decoration:none;font-weight:500;">View on GitHub →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <p class="section-label fade-in">Tech</p>
+      <h2 class="fade-in">Skills & Technologies</h2>
+      <div class="skills-grid">
+        <div class="skill-card fade-in">
+          <div class="skill-card-title">Frontend</div>
+          <div class="skill-list">
+            <span class="skill-tag">React.js</span>
+            <span class="skill-tag">React Native</span>
+            <span class="skill-tag">JavaScript ES6+</span>
+            <span class="skill-tag">TypeScript</span>
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">Responsive UI</span>
+          </div>
+        </div>
+        <div class="skill-card fade-in">
+          <div class="skill-card-title">State & Routing</div>
+          <div class="skill-list">
+            <span class="skill-tag">Redux</span>
+            <span class="skill-tag">Redux Toolkit</span>
+            <span class="skill-tag">Redux Persist</span>
+            <span class="skill-tag">React Router</span>
+            <span class="skill-tag">React Hook Form</span>
+          </div>
+        </div>
+        <div class="skill-card fade-in">
+          <div class="skill-card-title">APIs & Auth</div>
+          <div class="skill-list">
+            <span class="skill-tag">RESTful APIs</span>
+            <span class="skill-tag">Axios</span>
+            <span class="skill-tag">Fetch API</span>
+            <span class="skill-tag">JWT</span>
+            <span class="skill-tag">OAuth 2.0</span>
+            <span class="skill-tag">Microsoft Graph API</span>
+            <span class="skill-tag">Google Maps API</span>
+          </div>
+        </div>
+        <div class="skill-card fade-in">
+          <div class="skill-card-title">Tools & DevOps</div>
+          <div class="skill-list">
+            <span class="skill-tag">Git / GitHub</span>
+            <span class="skill-tag">Postman</span>
+            <span class="skill-tag">Vite</span>
+            <span class="skill-tag">Material UI</span>
+            <span class="skill-tag">Microsoft Azure</span>
+            <span class="skill-tag">CI/CD</span>
+          </div>
+        </div>
+        <div class="skill-card fade-in">
+          <div class="skill-card-title">Testing</div>
+          <div class="skill-list">
+            <span class="skill-tag">Jest</span>
+            <span class="skill-tag">React Testing Library</span>
+          </div>
+        </div>
+        <div class="skill-card fade-in">
+          <div class="skill-card-title">Backend Exposure</div>
+          <div class="skill-list">
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">Express.js</span>
+            <span class="skill-tag">MongoDB</span>
+            <span class="skill-tag">FastAPI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <a href="mailto:jarepratiksha9@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/pratikshaa-jare" target="_blank">LinkedIn</a>
+      <a href="https://github.com/pratikshajare16" target="_blank">GitHub</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+    </div>
+    <p>Designed & built with care · Pratiksha Madhukar Jare · Nashik, India</p>
+  </footer>
+
+  <script>
+    // Scroll fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
